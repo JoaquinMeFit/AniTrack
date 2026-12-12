@@ -1,23 +1,24 @@
-# AniTrack
+# AniTrack 2.0
 
-PWA de biblioteca personal de anime, con estética oscura y acentos violetas.
+Aplicación web progresiva para descubrir anime y organizar una biblioteca personal.
 
-## Funciones del prototipo
-- Búsqueda de anime mediante la API pública de AniList.
-- Portadas en cuadrícula de tres columnas en móvil.
-- Biblioteca local: viendo, visto, pendiente, pausado y abandonado.
-- Favoritos, puntuación personal y episodios vistos.
-- Estadísticas básicas y estimación de horas.
-- Exportación e importación de copia de seguridad JSON.
-- PWA instalable y caché básica para la interfaz.
+## Archivos
+Sube **el contenido** de esta carpeta a la raíz del repositorio GitHub Pages:
+- `index.html`
+- `styles.css`
+- `app.js`
+- `manifest.webmanifest`
+- `sw.js`
+- `icon-192.svg`
 
-## Publicar en GitHub Pages
-1. Crea un repositorio llamado `AniTrack` (o el nombre que prefieras).
-2. Sube el contenido de esta carpeta a la raíz del repositorio.
-3. En Settings → Pages, selecciona Deploy from a branch, `main` y `/ (root)`.
-4. Abre la URL publicada. La búsqueda de catálogo requiere conexión a internet.
+## Publicación
+GitHub → Settings → Pages → Deploy from a branch → `main` → `/(root)`.
 
-## Notas
-- La biblioteca se guarda en `localStorage` del navegador. Exporta respaldos periódicamente.
-- La información del catálogo se consulta desde AniList; las portadas y metadatos dependen de su disponibilidad.
-- La estimación de horas usa episodios registrados × duración por episodio. No representa tiempo real de reproducción.
+## Datos
+La aplicación migra automáticamente la biblioteca anterior guardada bajo `anitrack-library-v1` y la conserva en `anitrack-library-v2`. También permite exportar e importar respaldos JSON.
+
+## Catálogo
+Usa la API pública GraphQL de AniList. La exploración carga 30 resultados por página y permite cargar más. Requiere conexión a internet.
+
+## Nota
+La cantidad de episodios desconocida se puede registrar manualmente. Para series con cantidad conocida se muestra un selector visual de episodios.

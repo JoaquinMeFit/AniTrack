@@ -3,73 +3,70 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#100d18">
-  <meta name="description" content="Tu biblioteca personal de anime.">
-  <title>AniTrack — Tu biblioteca de anime</title>
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icons/icon-192.png">
-  <link rel="stylesheet" href="styles.css">
+  <meta name="theme-color" content="#100e18">
+  <meta name="description" content="AniTrack: descubre, organiza y recuerda cada anime.">
+  <title>AniTrack 2.0</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon-192.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="#" aria-label="AniTrack inicio"><span class="brand-mark">A</span><span>Ani<span>Track</span></span></a>
-      <div class="top-actions"><button id="installBtn" class="icon-btn" hidden title="Instalar">↓</button><button id="profileBtn" class="avatar" title="Tu perfil">AT</button></div>
-    </header>
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="#" data-view="home"><span class="brand-mark">A</span><span>Ani<span>Track</span></span><small>2.0</small></a>
+    <div class="top-actions"><button id="installBtn" class="icon-button" hidden aria-label="Instalar">↓</button><button id="profileBtn" class="avatar" aria-label="Perfil">AT</button></div>
+  </header>
+  <main>
+    <section id="homeView" class="view active">
+      <div class="hero">
+        <div class="hero-copy"><p class="eyebrow">TU UNIVERSO ANIME</p><h1>Historias que<br><em>se quedan contigo.</em></h1><p class="muted">Descubre tu próxima obsesión y lleva el registro de cada episodio.</p><button class="primary-btn" data-go="discover">Explorar catálogo <span>↗</span></button></div>
+        <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-star">✦</div><div class="hero-label">YOUR<br>ANIME<br>JOURNEY</div></div>
+      </div>
+      <div class="stats-strip" id="homeStats"></div>
+      <div class="section-heading"><div><p class="eyebrow">CONTINÚA TU VIAJE</p><h2>Viendo ahora</h2></div><button class="text-button" data-go="library">Ver biblioteca ↗</button></div>
+      <div id="continueGrid" class="poster-grid compact-grid"></div>
+      <div class="section-heading"><div><p class="eyebrow">UNA NUEVA HISTORIA</p><h2>Para descubrir</h2></div><button class="text-button" data-go="discover">Ver catálogo ↗</button></div>
+      <div id="homeDiscover" class="poster-grid"></div>
+    </section>
 
-    <main>
-      <section id="homeView" class="view active">
-        <div class="hero">
-          <div><p class="eyebrow">TU UNIVERSO ANIME</p><h1>Tu próxima historia<br><em>empieza aquí.</em></h1><p class="muted">Guarda, descubre y recuerda cada anime.</p></div>
-          <div class="hero-orbit">✦</div>
-        </div>
-        <div class="section-head"><div><p class="eyebrow">PARA TI</p><h2>Tu biblioteca</h2></div><button class="text-btn" data-go="library">Ver todo ↗</button></div>
-        <div id="homeStats" class="mini-stats"></div>
-        <div class="section-head"><div><p class="eyebrow">SIGUE DONDE LO DEJASTE</p><h2>Viendo ahora</h2></div><button class="text-btn" data-go="library">Biblioteca ↗</button></div>
-        <div id="continueGrid" class="poster-grid"></div>
-        <div class="section-head"><div><p class="eyebrow">DESCUBRIMIENTO</p><h2>Puede que te guste</h2></div><button class="text-btn" data-go="discover">Explorar ↗</button></div>
-        <div id="recommendGrid" class="poster-grid"></div>
-      </section>
+    <section id="discoverView" class="view">
+      <div class="page-heading"><p class="eyebrow">ENCUENTRA TU PRÓXIMA SERIE</p><h1>Descubrir</h1><p class="muted">Explora portadas, encuentra nuevas historias y guarda las que te llamen la atención.</p></div>
+      <form id="searchForm" class="search-row"><input id="animeSearch" class="search-input" placeholder="Busca por título..." autocomplete="off"><button class="primary-btn">Buscar</button></form>
+      <div class="filters"><div id="genreChips" class="chips">
+        <button class="chip active" data-genre="">Populares</button><button class="chip" data-genre="Action">Acción</button><button class="chip" data-genre="Adventure">Aventura</button><button class="chip" data-genre="Fantasy">Fantasía</button><button class="chip" data-genre="Romance">Romance</button><button class="chip" data-genre="Comedy">Comedia</button><button class="chip" data-genre="Drama">Drama</button><button class="chip" data-genre="Mystery">Misterio</button><button class="chip" data-genre="Sci-Fi">Ciencia ficción</button>
+      </div></div>
+      <div class="results-head"><p id="searchMessage" class="muted small">Cargando catálogo…</p><span id="resultCount" class="muted tiny"></span></div>
+      <div id="discoverGrid" class="poster-grid"></div>
+      <button id="loadMoreBtn" class="secondary-btn load-more" hidden>Cargar más animes</button>
+    </section>
 
-      <section id="libraryView" class="view">
-        <div class="page-title"><p class="eyebrow">TU COLECCIÓN</p><h1>Mi biblioteca</h1><p class="muted">Todos tus animes, en un solo lugar.</p></div>
-        <div class="toolbar"><input id="librarySearch" class="search" placeholder="Buscar en mi biblioteca…" autocomplete="off"><select id="statusFilter" class="select"><option value="ALL">Todos</option><option value="WATCHING">Viendo</option><option value="COMPLETED">Vistos</option><option value="PLANNING">Pendientes</option><option value="PAUSED">Pausados</option><option value="DROPPED">Abandonados</option></select></div>
-        <div id="libraryGrid" class="poster-grid"></div>
-        <div id="libraryEmpty" class="empty-state">Tu biblioteca está esperando su primer anime.<br><button class="primary-btn" data-go="discover">Buscar anime</button></div>
-      </section>
+    <section id="libraryView" class="view">
+      <div class="page-heading"><p class="eyebrow">TU COLECCIÓN PERSONAL</p><h1>Mi biblioteca</h1><p class="muted">Todo lo que estás viendo, terminaste o quieres ver.</p></div>
+      <div class="toolbar"><input id="librarySearch" class="search-input" placeholder="Buscar en mi biblioteca…"><select id="statusFilter" class="select"><option value="ALL">Todos los estados</option><option value="WATCHING">Viendo</option><option value="COMPLETED">Completados</option><option value="PLANNING">Pendientes</option><option value="PAUSED">Pausados</option><option value="DROPPED">Abandonados</option></select></div>
+      <div id="libraryGrid" class="poster-grid"></div><div id="libraryEmpty" class="empty-state" hidden>Tu estantería está esperando nuevas historias.<br><button class="primary-btn" data-go="discover">Descubrir anime</button></div>
+    </section>
 
-      <section id="discoverView" class="view">
-        <div class="page-title"><p class="eyebrow">ENCUENTRA TU PRÓXIMA SERIE</p><h1>Descubrir</h1><p class="muted">Busca por título japonés, inglés o español cuando esté disponible.</p></div>
-        <form id="searchForm" class="search-row"><input id="animeSearch" class="search" placeholder="Ej. Owari no Seraph, Kimetsu no Yaiba…" autocomplete="off"><button class="primary-btn">Buscar</button></form>
-        <div class="chips" id="genreChips"><button class="chip active" data-genre="">Populares</button><button class="chip" data-genre="Action">Acción</button><button class="chip" data-genre="Fantasy">Fantasía</button><button class="chip" data-genre="Romance">Romance</button><button class="chip" data-genre="Comedy">Comedia</button><button class="chip" data-genre="Supernatural">Sobrenatural</button></div>
-        <p id="searchMessage" class="muted small">Explora títulos populares o busca uno por su nombre.</p>
-        <div id="discoverGrid" class="poster-grid"></div>
-      </section>
+    <section id="favoritesView" class="view">
+      <div class="page-heading"><p class="eyebrow">TUS IMPRESCINDIBLES</p><h1>Favoritos <span class="heading-spark">✦</span></h1><p class="muted">Una colección de historias especiales.</p></div>
+      <div id="favoritesGrid" class="poster-grid"></div><div id="favoritesEmpty" class="empty-state" hidden>Aún no tienes favoritos. Guarda uno desde su ficha.</div>
+    </section>
 
-      <section id="favoritesView" class="view">
-        <div class="page-title"><p class="eyebrow">TUS IMPRESCINDIBLES</p><h1>Favoritos</h1><p class="muted">Los animes que más te marcaron.</p></div>
-        <div id="favoritesGrid" class="poster-grid"></div>
-        <div id="favoritesEmpty" class="empty-state">Todavía no tienes favoritos. Marca el corazón en la ficha de un anime.</div>
-      </section>
+    <section id="statsView" class="view">
+      <div class="page-heading"><p class="eyebrow">TU RECORRIDO</p><h1>Estadísticas</h1><p class="muted">Tu viaje anime, en números.</p></div><div id="statsContent"></div>
+    </section>
+  </main>
+  <nav class="bottom-nav" aria-label="Navegación principal">
+    <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span><span>Inicio</span></button>
+    <button class="nav-item" data-view="discover"><span class="nav-icon">⌕</span><span>Explorar</span></button>
+    <button class="nav-item" data-view="library"><span class="nav-icon">▤</span><span>Biblioteca</span></button>
+    <button class="nav-item" data-view="stats"><span class="nav-icon">▥</span><span>Stats</span></button>
+    <button class="nav-item" data-view="favorites"><span class="nav-icon">♡</span><span>Favoritos</span></button>
+  </nav>
+</div>
 
-      <section id="statsView" class="view">
-        <div class="page-title"><p class="eyebrow">TU RECORRIDO</p><h1>Estadísticas</h1><p class="muted">Un vistazo a todo lo que has visto.</p></div>
-        <div id="statsContent"></div>
-      </section>
-    </main>
-
-    <nav class="bottom-nav" aria-label="Navegación principal">
-      <button class="nav-item active" data-view="home"><span>⌂</span>Inicio</button>
-      <button class="nav-item" data-view="library"><span>▤</span>Biblioteca</button>
-      <button class="nav-item discover-nav" data-view="discover"><span>⌕</span>Descubrir</button>
-      <button class="nav-item" data-view="favorites"><span>♡</span>Favoritos</button>
-      <button class="nav-item" data-view="stats"><span>▥</span>Stats</button>
-    </nav>
-  </div>
-
-  <dialog id="animeDialog" class="anime-dialog"><button class="dialog-close" id="closeDialog" aria-label="Cerrar">×</button><div id="dialogContent"></div></dialog>
-  <dialog id="profileDialog" class="profile-dialog"><button class="dialog-close" id="closeProfile" aria-label="Cerrar">×</button><h2>Tu AniTrack</h2><p class="muted">Tu biblioteca se guarda en este dispositivo.</p><label class="field-label">Nombre de perfil<input id="profileName" class="search" maxlength="24" placeholder="Mi biblioteca"></label><div class="profile-actions"><button id="exportBtn" class="secondary-btn">Exportar biblioteca</button><label class="secondary-btn file-label">Importar biblioteca<input id="importFile" type="file" accept="application/json" hidden></label></div><p class="tiny muted">Consejo: exporta una copia de seguridad de vez en cuando para no perder tus registros.</p></dialog>
-  <div id="toast" class="toast" role="status"></div>
-  <script src="app.js"></script>
+<dialog id="animeDialog" class="modal"><button class="modal-close" id="closeDialog" aria-label="Cerrar">×</button><div id="dialogContent"></div></dialog>
+<dialog id="profileDialog" class="modal profile-modal"><button class="modal-close" id="closeProfile" aria-label="Cerrar">×</button><p class="eyebrow">TU ESPACIO</p><h2>Tu AniTrack</h2><label class="field-label">Nombre de perfil<input id="profileName" class="search-input" maxlength="24" placeholder="Mi biblioteca"></label><div class="profile-actions"><button id="exportBtn" class="secondary-btn">Exportar biblioteca</button><label class="secondary-btn file-label">Importar biblioteca<input id="importFile" type="file" accept="application/json" hidden></label></div><p class="tiny muted">La biblioteca se guarda en este navegador. Exporta respaldos periódicamente.</p></dialog>
+<div id="toast" class="toast" role="status"></div>
+<script src="./app.js"></script>
 </body>
 </html>
